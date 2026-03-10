@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Metadatos -->
+    <title>La Guía Maestra de la Pizza: Historia, Estilos, Mapas y Recetas</title>
+    <meta name="description" content="Explora el universo de la pizza: desde su historia en Nápoles hasta los estilos de Nueva York y Argentina. Mapas, recetas y secretos de la masa.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://guiadelapizza.com/">
+    <meta property="og:title" content="La Guía Maestra de la Pizza: Del Horno a tu Mesa">
+    <meta property="og:description" content="Descubre por qué la pizza es el plato más amado del mundo. Historia, comparativas y recetas paso a paso.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&h=630&q=80">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guía de la Pizza: Estilos Mundiales y Recetas">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1200&h=630&q=80">
+
+    <!-- Datos Estructurados JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "La Guía Maestra de la Pizza",
+      "description": "Recurso completo sobre la pizza mundial.",
+      "breadcrumb": "Inicio > Historia > Mapas > Comparativa > Recetas"
+    }
+    </script>
+
+    <style>
+        /* --- VARIABLES Y DISEÑO --- */
+        :root {
+            --rojo: #CD212A;
+            --verde: #008C45;
+            --crema: #F9F7F2;
+            --oscuro: #2D241E;
+            --blanco: #FFFFFF;
+            --gris-suave: #F0F0F0;
+            --oro: #D4AF37;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RESET Y BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--oscuro);
+            background-color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        /* --- 1. HEADER Y MENÚ HAMBURGUESA (SIEMPRE ACTIVO) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--rojo); text-decoration: none; z-index: 2101; }
+        .logo span { color: var(--verde); }
+
+        /* Icono Hamburguesa */
+        .hamburger {
+            display: block; /* Forzado a mostrarse siempre */
+            width: 35px;
+            height: 24px;
+            position: relative;
+            cursor: pointer;
+            z-index: 2101;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--oscuro);
+            border-radius: 9px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: .25s ease-in-out;
+        }
+        .hamburger span:nth-child(1) { top: 0px; }
+        .hamburger span:nth-child(2) { top: 10px; }
+        .hamburger span:nth-child(3) { top: 20px; }
+
+        .hamburger.open span:nth-child(1) { top: 10px; transform: rotate(135deg); background: var(--rojo); }
+        .hamburger.open span:nth-child(2) { opacity: 0; left: -60px; }
+        .hamburger.open span:nth-child(3) { top: 10px; transform: rotate(-135deg); background: var(--rojo); }
+
+        /* Menú Lateral (Panel lateral derecho) */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Oculto por defecto */
+            width: 320px;
+            height: 100vh;
+            background: var(--blanco);
+            display: flex;
+            flex-direction: column;
+            padding: 120px 40px;
+            gap: 25px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            z-index: 2100;
+        }
+        .nav-menu.active { right: 0; }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--oscuro);
+            font-size: 1.4rem;
+            font-weight: 600;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .nav-menu a:hover { color: var(--rojo); border-bottom-color: var(--rojo); padding-left: 10px; }
+
+        /* Overlay para oscurecer el fondo cuando se abre el menú */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 2099;
+        }
+        .menu-overlay.active { visibility: visible; opacity: 1; }
+
+        /* --- SECCIONES GENERALES --- */
+        section { padding: 100px 5%; max-width: 1300px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 60px; font-size: 2.8rem; }
+        .section-title span { color: var(--rojo); }
+        .section-subtitle { text-align: center; margin-top: -50px; margin-bottom: 50px; color: #666; font-size: 1.1rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* --- HERO --- */
+        #hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1500&auto=format&fit=crop') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white; margin-top: 75px;
+        }
+        .hero-content h1 { font-size: clamp(3rem, 10vw, 5rem); margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.4rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* --- 2. HISTORIA EXTENSA --- */
+        .history-timeline { position: relative; max-width: 900px; margin: 0 auto; padding: 20px 0; }
+        .history-item { padding: 30px; background: var(--crema); border-radius: 20px; margin-bottom: 30px; border-left: 8px solid var(--verde); box-shadow: var(--shadow); }
+        .history-item h3 { color: var(--rojo); margin-bottom: 10px; font-size: 1.5rem; }
+        .history-img { width: 100%; height: 300px; object-fit: cover; border-radius: 15px; margin: 20px 0; }
+
+        /* --- 3. MAPA DE ITALIA --- */
+        #mapa-italia { background-color: var(--crema); border-radius: 50px; margin: 50px 2%; }
+        .map-wrapper { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+        .map-image { flex: 1; min-width: 300px; position: sticky; top: 100px; }
+        .map-image img { width: 100%; border-radius: 30px; box-shadow: var(--shadow); }
+        .map-points { flex: 1; min-width: 320px; }
+        .city-card { background: white; padding: 25px; border-radius: 20px; margin-bottom: 20px; transition: 0.3s; cursor: pointer; border: 1px solid transparent; }
+        .city-card:hover { border-color: var(--rojo); transform: scale(1.02); }
+        .city-card h4 { color: var(--verde); font-size: 1.3rem; margin-bottom: 5px; }
+        .city-card p { font-size: 0.95rem; color: #555; }
+
+        /* --- 4. CONSUMO PAÍSES --- */
+        .country-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: var(--shadow); text-align: center; padding-bottom: 20px; transition: 0.3s; }
+        .country-card:hover { transform: translateY(-10px); }
+        .flag-box { height: 120px; display: flex; align-items: center; justify-content: center; background: var(--gris-suave); font-size: 3rem; }
+        .country-card h3 { margin: 20px 0 10px; color: var(--rojo); }
+        .country-card p { padding: 0 20px; font-size: 0.9rem; color: #666; }
+
+        /* --- 5. TOP PIZZAS --- */
+        .pizza-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; height: 100%; }
+        .pizza-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .pizza-thumb { width: 100%; height: 220px; object-fit: cover; }
+        .pizza-body { padding: 25px; }
+        .pizza-body h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--oscuro); border-bottom: 2px solid var(--rojo); display: inline-block; }
+        .pizza-body p { color: #666; font-size: 0.95rem; }
+
+        /* --- 6. TIPOS DE MASA --- */
+        .masa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .masa-card { background: var(--crema); padding: 30px; border-radius: 20px; border: 2px dashed var(--oro); text-align: center; }
+        .masa-card h4 { margin-bottom: 15px; color: var(--oscuro); font-size: 1.2rem; }
+
+        /* --- 7. COMPARATIVA INTERNACIONAL --- */
+        .compare-section { background: var(--oscuro); color: white; border-radius: 50px; margin: 50px 2%; }
+        .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .compare-item { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 30px; border-top: 5px solid var(--rojo); }
+        .compare-item h3 { margin-bottom: 20px; font-size: 1.8rem; text-align: center; }
+        .compare-list { list-style: none; }
+        .compare-list li { margin-bottom: 12px; padding-left: 25px; position: relative; }
+        .compare-list li::before { content: '🍕'; position: absolute; left: 0; }
+
+        /* --- 9. RECETAS COMPLETAS --- */
+        .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .recipe-card { background: white; border-radius: 30px; padding: 40px; box-shadow: var(--shadow); border: 1px solid var(--gris-suave); }
+        .recipe-card h3 { color: var(--rojo); margin-bottom: 20px; font-size: 1.8rem; text-align: center; }
+        .recipe-meta { display: flex; justify-content: space-around; margin-bottom: 25px; font-weight: bold; font-size: 0.9rem; color: var(--verde); }
+        .recipe-ingredients { margin-bottom: 25px; padding: 20px; background: var(--crema); border-radius: 15px; }
+        .recipe-ingredients h4 { margin-bottom: 10px; }
+        .recipe-ingredients ul { list-style: inside; }
+        .recipe-steps h4 { margin-bottom: 10px; }
+        .recipe-steps ol { padding-left: 20px; }
+        .recipe-steps li { margin-bottom: 10px; }
+        .recipe-tip { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 10px; font-style: italic; font-size: 0.9rem; border-left: 4px solid var(--verde); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--oscuro); color: white; padding: 80px 5% 40px; text-align: center; }
+        .footer-logo { font-size: 2rem; font-weight: 900; margin-bottom: 20px; display: block; text-decoration: none; color: white; }
+        .footer-links { margin-bottom: 40px; }
+        .footer-links a { color: #aaa; text-decoration: none; margin: 0 15px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--rojo); }
+        
+        /* Botón Volver Arriba */
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px; background: var(--rojo); color: white;
+            width: 50px; height: 50px; border-radius: 50%; display: none; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 1000; box-shadow: var(--shadow); border: none; font-size: 1.5rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            .hero-content h1 { font-size: 3rem; }
+            .recipe-card { padding: 25px; }
+            .nav-menu { width: 85%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER CON PANEL HAMBURGUESA -->
+    <header>
+        <a href="#hero" class="logo">PIZZA<span>MASTER</span></a>
+        
+        <button class="hamburger" id="hamb-btn">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#historia" class="menu-link">Historia</a>
+            <a href="#mapa-italia" class="menu-link">Mapas</a>
+            <a href="#consumo" class="menu-link">Consumo</a>
+            <a href="#top-pizzas" class="menu-link">Sabores</a>
+            <a href="#comparativa" class="menu-link">Mundo</a>
+            <a href="#recetas" class="menu-link">Recetas</a>
+        </nav>
+    </header>
+
+    <!-- Overlay para cerrar el menú -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <main>
+        <!-- HERO -->
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Pasión por la Pizza</h1>
+                <p>Del origen napolitano a la innovación global. Todo lo que necesitas saber sobre el plato más famoso del mundo.</p>
+                <a href="#recetas" style="display: inline-block; padding: 18px 40px; background: var(--rojo); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(205,33,42,0.3);">¡Quiero cocinar!</a>
+            </div>
+        </section>
+
+        <!-- 2. HISTORIA EXTENSA -->
+        <section id="historia">
+            <h2 class="section-title">La Epopeya de la <span>Pizza</span></h2>
+            <p class="section-subtitle">Un viaje de miles de años desde los panes planos hasta el delivery moderno.</p>
+            
+            <div class="history-timeline">
+                <article class="history-item">
+                    <h3>Raíces Antiguas</h3>
+                    <p>Los antecedentes se remontan al Antiguo Egipto, Grecia y Roma, donde se consumían panes planos (focaccias) con hierbas y aceites. Eran el sustento básico de soldados y viajeros.</p>
+                </article>
+
+                <article class="history-item" style="border-left-color: var(--rojo);">
+                    <h3>El Amanecer en Nápoles (S. XVIII)</h3>
+                    <p>Nápoles, una ciudad densamente poblada, necesitaba comida barata y rápida. Aquí nace la pizza moderna cuando se añade el tomate (traído de América) al pan plano. Inicialmente vendida por vendedores callejeros a los "lazzaroni" (pobres de Nápoles).</p>
+                    <img src="napoles.jpg" alt="Horno napolitano tradicional" class="napoles.jpg">
+                </article>
+
+                <article class="history-item" style="border-left-color: var(--oro);">
+                    <h3>La Leyenda Margherita (1889)</h3>
+                    <p>Durante la visita de la Reina Margarita de Saboya a Nápoles, el pizzero Raffaele Esposito creó tres pizzas. La reina prefirió la que llevaba tomate, mozzarella y albahaca (los colores de la bandera italiana). Nació la Pizza Margherita y el prestigio del plato subió de nivel.</p>
+                </article>
+
+                <article class="history-item" style="border-left-color: #3b5998;">
+                    <h3>El Salto al Nuevo Mundo</h3>
+                    <p>A finales del siglo XIX, millones de italianos emigraron a EE.UU. En 1905, Gennaro Lombardi abrió la primera pizzería en Nueva York. Tras la II Guerra Mundial, los soldados que regresaban de Italia popularizaron el plato masivamente, convirtiéndolo en un fenómeno global.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. MAPA DE ITALIA -->
+        <section id="mapa-italia">
+            <h2 class="section-title">Mapa Pizzero de <span>Italia</span></h2>
+            <div class="map-wrapper">
+                <div class="map-image">
+                    <img src="italia.jpg" alt="Horno napolitano tradicional" class="italia.jpg">
+                    <div style="padding: 20px; text-align: center; font-style: italic; color: #777;">Cada región de Italia guarda un secreto en su masa.</div>
+                </div>
+                <div class="map-points">
+                    <div class="city-card">
+                        <h4>📍 Nápoles: La Vera Pizza</h4>
+                        <p>Masa elástica, bordes altos (cornicione), cocción fugaz en horno de leña. La simplicidad del tomate San Marzano es clave.</p>
+                    </div>
+                    <div class="city-card">
+                        <h4>📍 Roma: Scrocchiarella</h4>
+                        <p>Fina, muy crujiente y extensa. También famosa por la "Pizza al Taglio" (al corte) que se vende en bandejas rectangulares.</p>
+                    </div>
+                    <div class="city-card">
+                        <h4>📍 Palermo: Sfincione</h4>
+                        <p>La versión siciliana. Es un pan esponjoso y grueso, cubierto con salsa de tomate intensa, cebollas, anchoas y queso caciocavallo.</p>
+                    </div>
+                    <div class="city-card">
+                        <h4>📍 Milán: Gourmet Contemporánea</h4>
+                        <p>Epicentro de la pizza moderna con harinas multicereales, fermentaciones largas de 48h y toppings de alta cocina.</p>
+                    </div>
+                    <div class="city-card">
+                        <h4>📍 Bari: Panzerotti</h4>
+                        <p>Aunque es una pizza cerrada y frita, es la joya de Puglia. Masa rellena de tomate y mozzarella fundente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONSUMO POR PAÍSES -->
+        <section id="consumo">
+            <h2 class="section-title">Los Reyes del <span>Consumo</span></h2>
+            <div class="grid">
+                <div class="country-card">
+                    <div class="flag-box">🇺🇸</div>
+                    <h3>Estados Unidos</h3>
+                    <p>Consumen 350 porciones por segundo. Es un icono cultural adaptado en cada estado.</p>
+                </div>
+                <div class="country-card">
+                    <div class="flag-box">🇮🇹</div>
+                    <h3>Italia</h3>
+                    <p>No es solo consumo, es religión. Una pizzería en cada esquina mantiene viva la tradición artesanal.</p>
+                </div>
+                <div class="country-card">
+                    <div class="flag-box">🇦🇷</div>
+                    <h3>Argentina</h3>
+                    <p>Buenos Aires tiene más pizzerías por habitante que muchas ciudades italianas. Su masa es legendaria.</p>
+                </div>
+                <div class="country-card">
+                    <div class="flag-box">🇧🇷</div>
+                    <h3>Brasil</h3>
+                    <p>São Paulo es la segunda ciudad que más pizza consume en el mundo, famosa por sus sabores creativos.</p>
+                </div>
+                <div class="country-card">
+                    <div class="flag-box">🇩🇪</div>
+                    <h3>Alemania</h3>
+                    <p>Es el plato internacional favorito de los alemanes, con una fuerte influencia de la inmigración italiana.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TOP PIZZAS -->
+        <section id="top-pizzas">
+            <h2 class="section-title">El Top 5 <span>Mundial</span></h2>
+            <div class="grid">
+                <article class="pizza-card">
+                   <img src="margarita01.jpg" alt="Horno napolitano tradicional" class="margarita01.jpg">
+                    <div class="pizza-body">
+                        <h3>Margherita</h3>
+                        <p>La reina. Tomate, mozzarella y albahaca. La base de toda la cultura pizzera.</p>
+                    </div>
+                </article>
+                <article class="pizza-card">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop" class="pizza-thumb" alt="Pizza Pepperoni">
+                    <div class="pizza-body">
+                        <h3>Pepperoni</h3>
+                        <p>La favorita del delivery. El salami picante sobre queso fundido es irresistible para millones.</p>
+                    </div>
+                </article>
+                <article class="pizza-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop" class="pizza-thumb" alt="Pizza Cuatro Quesos">
+                    <div class="pizza-body">
+                        <h3>Cuatro Quesos</h3>
+                        <p>Para los amantes lácteos: Mozzarella, Gorgonzola, Parmesano y Fontina crean una explosión de sabor.</p>
+                    </div>
+                </article>
+                <article class="pizza-card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" class="pizza-thumb" alt="Pizza Hawaiana">
+                    <div class="pizza-body">
+                        <h3>Hawaiana</h3>
+                        <p>La más polémica pero exitosa. Jamón y piña: un equilibrio agridulce que divide al mundo.</p>
+                    </div>
+                </article>
+                <article class="pizza-card">
+                    <img src="vegetariana01.jpg" alt="Horno napolitano tradicional" class="vegetariana01.jpg">
+                    <div class="pizza-body">
+                        <h3>Vegetariana</h3>
+                        <p>Frescura total. Pimientos, cebollas, champiñones y aceitunas sobre una base crujiente.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. DIFERENTES MASAS -->
+        <section id="masas">
+            <h2 class="section-title">El Secreto de la <span>Masa</span></h2>
+            <div class="masa-grid">
+                <div class="masa-card">
+                    <h4>Masa Fina (Thin Crust)</h4>
+                    <p>Ligera, crujiente y fácil de digerir. El estándar de Roma y Nueva York.</p>
+                </div>
+                <div class="masa-card">
+                    <h4>Masa Gruesa (Deep Dish)</h4>
+                    <p>Estilo Chicago. Casi una tarta rellena de queso y salsa, horneada en molde profundo.</p>
+                </div>
+                <div class="masa-card">
+                    <h4>Masa Napolitana</h4>
+                    <p>Suave, elástica y con burbujas de aire en el borde. Fermentada por al menos 24 horas.</p>
+                </div>
+                <div class="masa-card">
+                    <h4>Estilo Pan (Pan Pizza)</h4>
+                    <p>Masa aceitosa por fuera y esponjosa por dentro, frita ligeramente en el molde del horno.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. COMPARATIVA INTERNACIONAL -->
+        <section id="comparativa" class="compare-section">
+            <h2 class="section-title" style="color: white; padding-top: 60px;">Duelo de <span>Estilos</span></h2>
+            <div class="compare-grid">
+                <div class="compare-item">
+                    <h3>🇮🇹 Italiana</h3>
+                    <ul class="compare-list">
+                        <li>Ingredientes minimalistas y frescos</li>
+                        <li>Masa fina, borde alveolado</li>
+                        <li>Horno de leña obligatorio</li>
+                        <li>Tamaño personal (no se comparte)</li>
+                    </ul>
+                </div>
+                <div class="compare-item">
+                    <h3>🇺🇸 Nueva York</h3>
+                    <ul class="compare-list">
+                        <li>Porciones gigantes y flexibles</li>
+                        <li>Mucha mozzarella y salsa dulce</li>
+                        <li>Masa que se dobla para comer</li>
+                        <li>Horno de gas/eléctrico industrial</li>
+                    </ul>
+                </div>
+                <div class="compare-item">
+                    <h3>🇦🇷 Argentina</h3>
+                    <ul class="compare-list">
+                        <li>Masa alta y esponjosa ("al molde")</li>
+                        <li>Montañas de queso mozzarella</li>
+                        <li>Fugazzeta (cebolla y queso)</li>
+                        <li>Tradición de comer "de parado"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. RECETAS COMPLETAS -->
+        <section id="recetas">
+            <h2 class="section-title">Tu Turno en la <span>Cocina</span></h2>
+            <div class="recipe-grid">
+                <article class="recipe-card">
+                    <h3>Pizza Margherita</h3>
+                    <div class="recipe-meta">
+                        <span>⏱ 15 min</span>
+                        <span>🔥 250°C</span>
+                        <span>🍴 Fácil</span>
+                    </div>
+                    <div class="recipe-ingredients">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>250g de masa artesanal</li>
+                            <li>80ml de salsa de tomate</li>
+                            <li>100g de mozzarella de búfala</li>
+                            <li>5 hojas de albahaca fresca</li>
+                            <li>Aceite de oliva virgen extra</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-steps">
+                        <h4>Pasos:</h4>
+                        <ol>
+                            <li>Estira la masa a mano sobre harina.</li>
+                            <li>Extiende el tomate en círculos.</li>
+                            <li>Añade la mozzarella en trozos.</li>
+                            <li>Hornea 8-10 min hasta que dore.</li>
+                            <li>Añade la albahaca y el aceite al salir.</li>
+                        </ol>
+                    </div>
+                    <p class="recipe-tip">💡 Consejo: Escurre bien la mozzarella antes para que no suelte agua en el horno.</p>
+                </article>
+
+                <article class="recipe-card">
+                    <h3>Pizza Pepperoni</h3>
+                    <div class="recipe-meta">
+                        <span>⏱ 12 min</span>
+                        <span>🔥 230°C</span>
+                        <span>🍴 Muy Fácil</span>
+                    </div>
+                    <div class="recipe-ingredients">
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>250g de masa fina</li>
+                            <li>100ml de salsa de tomate</li>
+                            <li>120g de mozzarella rallada</li>
+                            <li>15 rodajas de pepperoni</li>
+                            <li>Orégano seco</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-steps">
+                        <h4>Pasos:</h4>
+                        <ol>
+                            <li>Estira la masa muy fina.</li>
+                            <li>Cubre con tomate y abundante queso.</li>
+                            <li>Distribuye el pepperoni sin amontonarlo.</li>
+                            <li>Hornea hasta que el pepperoni se ondule.</li>
+                            <li>Espolvorea orégano al gusto.</li>
+                        </ol>
+                    </div>
+                    <p class="recipe-tip">💡 Consejo: Pon el pepperoni encima del queso para que quede crujiente.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#hero" class="footer-logo">PIZZA<span>MASTER</span></a>
+        <div class="footer-links">
+            <a href="#historia">Historia</a>
+            <a href="#mapa-italia">Mapas</a>
+            <a href="#consumo">Consumo</a>
+            <a href="#top-pizzas">Favoritas</a>
+            <a href="#recetas">Recetas</a>
+        </div>
+        <p>&copy; 2024 La Guía Maestra de la Pizza. El recurso definitivo para amantes de la masa.</p>
+    </footer>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="backToTop" title="Volver arriba">↑</button>
+
+    <script>
+        // --- 1. LÓGICA MENÚ HAMBURGUESA ---
+        const hambBtn = document.getElementById('hamb-btn');
+        const navMenu = document.getElementById('nav-menu');
+        const overlay = document.getElementById('menu-overlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            hambBtn.classList.toggle('open');
+            navMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Bloquear scroll cuando el menú está abierto
+            if(navMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        hambBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        // Cerrar menú al hacer clic en un enlace
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(navMenu.classList.contains('active')) toggleMenu();
+            });
+        });
+
+        // --- 2. BOTÓN VOLVER ARRIBA ---
+        const btt = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                btt.style.display = 'flex';
+            } else {
+                btt.style.display = 'none';
+            }
+        });
+        btt.addEventListener('click', () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    </script>
+</body>
+</html>
